@@ -1199,10 +1199,8 @@
         }
       }
 
-      // 3. Create full folder path for this specific problem (Reverted to nested folder per user request)
-      const problemFolderName = `${probNum}. ${readableName}`;
-      const folderPath = basePath ? `${basePath}/${problemFolderName}` : problemFolderName;
-      const codeFilePath = `${folderPath}/${flatFileName}`;
+      // 3. Build the final file path — file sits directly under basePath, no redundant inner folder
+      const codeFilePath = basePath ? `${basePath}/${flatFileName}` : flatFileName;
 
       console.log("Debug - final codeFilePath:", codeFilePath)
 
@@ -1236,7 +1234,7 @@
             const problemUrl = `https://leetcode.com/problems/${titleSlug}`;
             const fullReadmeContent = `<h2><a href="${problemUrl}">${probNum}. ${readableName}</a></h2>\n\n${descriptionHTML || "*Description not available*"}\n\n---\n\n${aiExplanation}`;
 
-            const readmePath = `${folderPath}/README.md`;
+            const readmePath = basePath ? `${basePath}/README-${probNum}.md` : `README-${probNum}.md`;
             const readmeCommitMsg = `Docs: Added Problem Description and AI Explanation for ${probNum}. ${readableName} - Leet2Hub`;
             await pushFileToRepo(userName, repoName, readmePath, targetBranch, fullReadmeContent, readmeCommitMsg, config.token);
             console.log("AI Explanation pushed successfully!");
